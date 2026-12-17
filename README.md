@@ -6,7 +6,9 @@
 
 Lean distinct-value counter in pure Python 3.13 stdlib, tuned for least CPU: canonical decimal text makes token equality exact, so the entry bulk-collapses long identical newline runs, regex-collapses run-heavy layouts, samples the head to pick a dict, suffix-split or plain bytes-set route, and otherwise counts a bytes-token set. Reads the single input file under `/input` (or `MAKEFUN_INPUT_DIR`) and writes the count to `/output` (or `MAKEFUN_OUTPUT_DIR`).
 
-Saturated small-domain inputs are answered by a missing-value sweep instead of a full set build, and rare branches stay uncompiled until a layout actually needs them.
+Saturated small-domain inputs are answered by a missing-value sweep instead of a full set build: up to eight missing values in 0-999 are verified by targeted searches, with one-digit candidates resolved by a chunked grouped scan that drops each candidate as soon as it is found. Rare branches stay uncompiled until a layout actually needs them.
+
+Every specialised route first proves its layout guards over the whole file and falls back to the exact generic count otherwise.
 
 ---
 

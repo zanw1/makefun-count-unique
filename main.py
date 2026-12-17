@@ -24,8 +24,21 @@ for a in(h[1],h[2],h[m]):
 b=d[d.find(b"\\n")+1:];k=b.rfind(b"\\n",0,32768)+1
 s=set(b[:k].split(b"\\n"));s.discard(b"")
 q=[v for v in range(1000)if str(v).encode()not in s]
-if len(q)<=4 and b"-"not in b and b"0000"not in b.translate(bytes.maketrans(b"123456789",b"000000000")):
+if len(q)<=8 and b"-"not in b and b"0000"not in b.translate(bytes.maketrans(b"123456789",b"000000000")):
  u=s;c=1000
+ w=[v for v in q if v<10]
+ if len(q)>4 and len(w)>=4:
+  f=set();p=0
+  while p<len(b) and len(f)<len(w):
+   j=b.find(b"\\n",p+65536)+1 or len(b)
+   t=0
+   while len(f)<len(w):
+    tb=b"\\n"+b[p:j].translate(bytes.maketrans(b"0123456789",b"".join(b"X"if i in w and i not in f else b"Y"for i in range(10))))
+    t=tb.find(b"\\nX\\n",t)
+    if t<0:break
+    f.add(b[p+t]-48);t+=2
+   p=j
+  c-=len(w)-len(f);q=[v for v in q if v>=10]
  for v in q:
   e=str(v).encode()
   if v>=100:
